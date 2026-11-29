@@ -1,3 +1,9 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-haskell`. It adds a `Callee` node for the function an
+application calls, completion of the names in scope, and snippets.
+
 ## 0.2.0 (2026-08-13)
 
 ### From 81.41% to 97.51% of published Haskell
