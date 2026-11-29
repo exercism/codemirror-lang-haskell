@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-haskell",
-  "version": "0.3.0-exercism.1",
+  "version": "1.0.0",
   "description": "Haskell language support for the CodeMirror code editor",
   "keywords": [
     "editor",
@@ -21,16 +21,13 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "src"
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && lezer-generator src/haskell.grammar -o src/parser.js && cm-buildhelper src/haskell.ts",
     "build-debug": "lezer-generator src/haskell.grammar --names -o src/parser.js && cm-buildhelper src/haskell.ts",
     "prepare": "npm run build",
-    "test": "npm run build && node --test \"test/*.test.ts\"",
-    "measure": "npm run build && node ../lezer-survey/src/cli.ts measure --group top",
-    "fuzz": "npm run build && node ../lezer-survey/src/cli.ts fuzz",
-    "gaps": "npm run build && node ../lezer-survey/src/cli.ts gaps --group top"
+    "test": "npm run build && node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.0.0",
@@ -52,5 +49,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "bugs": {
+    "url": "https://github.com/exercism/codemirror-lang-haskell/issues"
   }
 }

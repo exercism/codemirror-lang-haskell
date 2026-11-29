@@ -36,6 +36,12 @@ platform, where it colours the editor people solve puzzles in.
 This code is released under an
 [MIT license](https://codeberg.org/reeven/codemirror-lang-haskell/src/branch/master/LICENSE).
 
+## Install
+
+```bash
+npm install @exercism/codemirror-lang-haskell
+```
+
 ## Usage
 
 ```javascript
@@ -85,10 +91,6 @@ groups in it:
 The first release was measured against six libraries, and against a 12000-file
 sample of this corpus it read 81.41%. Reading those failures is what the 0.2.0
 changelog entry is.
-
-The corpus does not ship with this package. It belongs to the projects in it and
-carries their licences, so `npm run measure` takes the path to your own copy of
-it.
 
 ## What a tokenizer has to settle
 
@@ -188,3 +190,11 @@ nothing inside it is read. A grammar that reads SQL is a grammar for SQL.
 comments are, which is right for a file that turns one feature on and wrong for
 a file that writes a declaration twice. Both branches reach the parser, and one
 of them is usually the error.
+
+## Building and testing
+
+```bash
+npm install   # installs the dependencies and builds dist/
+npm run build # regenerates the parser and rebuilds dist/
+npm test      # builds, then runs the tests
+```
