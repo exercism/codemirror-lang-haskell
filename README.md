@@ -1,40 +1,16 @@
 # @exercism/codemirror-lang-haskell
 
-This is Exercism's fork of
-[@codincod/codemirror-lang-haskell](https://codeberg.org/reeven/codemirror-lang-haskell),
-written by CodinCod. Exercism uses it in the Haskell editor on
-[exercism.org](https://exercism.org). Our changes are on the `main` branch.
-
-The fork adds three things:
-
-- The parser puts the name of the function being called into a `Callee` node,
-  so `map` in `map show xs` is highlighted as a function.
-- Completion offers the names declared in the file that are in scope at the
-  cursor. That covers top-level functions, types, constructors, record fields,
-  class methods and import aliases, and also parameters, pattern variables, and
-  the bindings of `where`, `let`, `do`, `case`, lambdas, guards and list
-  comprehensions.
-- Completion offers snippets for functions, guards, `case`, `if`, `let`,
-  `where`, `do`, lambdas, list comprehensions, `data`, `newtype`, `type`,
-  `class`, `instance`, imports and the module header. It offers nothing inside
-  strings and comments.
-
-The rest of this README is upstream's.
-
 This package implements Haskell language support for the
 [CodeMirror](https://codemirror.net/) code editor, using a
 [Lezer](https://lezer.codemirror.net/) grammar written for this package.
+Exercism uses it in the Haskell editor on [exercism.org](https://exercism.org).
 
 CodeMirror has never shipped Haskell. What a CodeMirror 6 editor can fall back
 on is the stream mode from CodeMirror 5, which colours keywords and literals a
 token at a time and knows nothing about the shape of what it is reading. No
 Lezer grammar for Haskell existed anywhere before this one.
 
-Written in part for [CodinCod](https://codincod.com/), a competitive coding
-platform, where it colours the editor people solve puzzles in.
-
-This code is released under an
-[MIT license](https://codeberg.org/reeven/codemirror-lang-haskell/src/branch/master/LICENSE).
+This code is released under an [MIT license](LICENSE).
 
 ## Install
 
@@ -63,6 +39,19 @@ main = do
 })
 ```
 
+## Completion
+
+Completion offers the names declared in the file that are in scope at the
+cursor. That covers top-level functions, types, constructors, record fields,
+class methods and import aliases, and also parameters, pattern variables, and
+the bindings of `where`, `let`, `do`, `case`, lambdas, guards and list
+comprehensions.
+
+Completion also offers snippets for functions, guards, `case`, `if`, `let`,
+`where`, `do`, lambdas, list comprehensions, `data`, `newtype`, `type`,
+`class`, `instance`, imports and the module header. It offers nothing inside
+strings and comments.
+
 ## Coverage
 
 Haskell 2010, and the extensions GHC 9 turns on for ordinary code: bang
@@ -72,6 +61,9 @@ sections, `BlockArguments`, `ImportQualifiedPost`, `MagicHash`, `PackageImports`
 `RecordWildCards`, `UnicodeSyntax`, the arrow `proc` notation, quasi quotes, and
 the Template Haskell quotations and splices written `[| |]`, `[e| |]`, `[p| |]`,
 `[t| |]`, `[d| |]`, `[|| ||]`, `''Name` and `$( )`.
+
+The parser puts the name of the function being called into a `Callee` node,
+so `map` in `map show xs` is highlighted as a function.
 
 Measured against 51365 files of Haskell that somebody else wrote, drawn from
 297 projects and from Hackage, 97.49% parse with no error node. The largest
@@ -198,3 +190,8 @@ npm install   # installs the dependencies and builds dist/
 npm run build # regenerates the parser and rebuilds dist/
 npm test      # builds, then runs the tests
 ```
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
