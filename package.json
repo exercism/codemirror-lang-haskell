@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-haskell",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Haskell language support for the CodeMirror code editor",
   "keywords": [
     "editor",

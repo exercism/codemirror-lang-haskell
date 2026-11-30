@@ -9,6 +9,7 @@ import {
 import {syntaxTree} from "@codemirror/language"
 import {Text} from "@codemirror/state"
 import {NodeWeakMap, SyntaxNode} from "@lezer/common"
+import {onlyAtCursor} from "./typed-word"
 
 /// Snippets for the constructs people write most often in Haskell.
 export const snippets: readonly Completion[] = [
@@ -315,7 +316,7 @@ export const localCompletionSource: CompletionSource = (
   for (let pos: SyntaxNode | null = inner; pos; pos = pos.parent)
     if (ScopeNodes.has(pos.name)) options = options.concat(getScope(context.state.doc, pos))
   return {
-    options,
+    options: options.filter(o => !onlyAtCursor(context, o.label)),
     from: word ? word.from : context.pos,
     validFor: Identifier
   }
